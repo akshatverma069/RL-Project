@@ -115,26 +115,6 @@ Because `robosuite==1.5.1` requires `mujoco==3.9.0` while upstream `tdmpc2` / `d
 1. **Custom `pretrain-robosuite9` (`5M` params, `task_dim=96`):** Trained for `500,000` offline iterations (`batch_size=512`, `lr=3e-4`, `enc_lr_scale=0.3`) on `9,000` episodes (`4,083,716` transitions) collected with uniform-random actions across `Lift`, `Stack`, `PickPlace`, `NutAssembly`, `Door`, `Wipe`, `TwoArmLift`, `TwoArmPegInHole`, and `TwoArmHandover`.
 2. **Official `MT70-19M` (`mt70-19M.pt`, `19M` params):** Trained by the TD-MPC2 authors across 70 DMControl + Meta-World tasks, holding out 5 DMControl and 5 Meta-World `ML45` test tasks.
 
-### Summary of All Experiments (50-Episode Evaluation)
-
-| Source Pretrain | Target Task | Model / Steps | Settings | Pretrained+FT Reward (`Success`) | From-Scratch Reward (`Success`) | Result Path |
-|---|---|---|---|---|---|---|
-| Robosuite-9 (`5M`) | `mw-door-lock` | `5M` / `1M` | `lr=3e-4`, `0.1×` FT LR, `50k` freeze | `1734.26 ± 140.23` (`0.98`) | `1790.32 ± 36.42` (`1.00`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/comparison.json) |
-| Robosuite-9 (`5M`) | `stack-cube` | `5M` / `500k` | `lr=3e-4`, `0.1×` FT LR, `50k` freeze | `319.51 ± 26.93` (`0.00`) | `1480.53 ± 532.49` (`0.00`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/stack-cube/comparison.json) |
-| Robosuite-9 (`5M`) | `PickPlaceCan` | `5M` / `500k` | `lr=3e-4`, `1.0×` FT LR, `0` freeze | `66.19 ± 53.25` (`0.00`) | `74.38 ± 57.52` (`0.00`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/PickPlaceCan/comparison.json) |
-| Robosuite-9 (`5M`) | `ToolHang` | `5M` / `500k` | `lr=0.003`, `1.0×` FT LR, `0` freeze | `0.00 ± 0.00` (`0.00`) | `0.00 ± 0.00` (`0.00`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/ToolHang/comparison.json) |
-| **`MT70-19M`** | `mw-door-lock` | `19M` / `100k` | `lr=3e-4`, `1.0×` FT LR, `0` freeze | `1769.46` (`0.98`) | `1711.69` (`1.00`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/mt70/mw-door-lock/comparison.json) |
-| **`MT70-19M`** | `mw-door-unlock` | `19M` / `100k` | `lr=3e-4`, `1.0×` FT LR, `0` freeze | `1790.57` (`1.00`) | `1732.52` (`0.98`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/mt70/mw-door-unlock/comparison.json) |
-| **`MT70-19M`** | `mw-bin-picking` | `19M` / `100k` | `lr=3e-4`, `1.0×` FT LR, `0` freeze | `1508.86` (`0.98`) | `1516.11` (`0.98`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/mt70/mw-bin-picking/comparison.json) |
-| **`MT70-19M`** | `mw-box-close` | `19M` / `100k` | `lr=3e-4`, `1.0×` FT LR, `0` freeze | `1450.71` (`0.90`) | `1544.09` (`0.96`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/mt70/mw-box-close/comparison.json) |
-| **`MT70-19M`** | `mw-hand-insert` | `19M` / `100k` | `lr=3e-4`, `1.0×` FT LR, `0` freeze | `1721.96` (`0.96`) | `1546.53` (`0.92`) | [comparison.json](file:///home/dexter/Pictures/RL-Project/server_results/mt70/mw-hand-insert/comparison.json) |
-| **`MT70-19M` Avg** | **5 Held-Out Tasks** | `19M` / `100k` | `lr=3e-4`, `1.0×` FT LR, `0` freeze | **`1648.31` (`0.964`)** | **`1610.19` (`0.968`)** | [summary.json](file:///home/dexter/Pictures/RL-Project/server_results/mt70/summary.json) |
-
-### Key Conclusions
-- **Same-domain RL pretraining (`MT70-19M` → Meta-World):** Directly reproduces TD-MPC2's transfer claims — reaching `80%` 5-task mean success in **15k steps** vs. **40k steps** from scratch (~2.7× faster early sample efficiency, [mt70_5task_summary.png](file:///home/dexter/Pictures/RL-Project/server_results/mt70/mt70_5task_summary.png)), with statistically significant final reward gains on `mw-door-unlock` (`p = 6.9e-17`) and `mw-hand-insert` (`p = 0.0048`).
-- **Random-policy Robosuite pretraining:** Offline uniform-random rollouts + cross-simulator state shifts (`Robosuite` → `Meta-World`/`ManiSkill2`) or excessive LR (`lr=0.003` on `ToolHang`) do not outperform training from scratch; using full encoder plasticity (`freeze_encoder_steps=0`, `finetune_lr_scale=1.0`, `lr=3e-4`) on same-domain `PickPlaceCan` allows both models to learn cleanly (`p = 0.466`).
-
----
 
 ## 5. Quick Command Reference (Server)
 
