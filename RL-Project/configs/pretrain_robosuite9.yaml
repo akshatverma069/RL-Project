@@ -1,0 +1,107 @@
+# Multi-task offline pretraining on 9 Robosuite tasks
+# Usage: python src/pretrain_runner.py
+defaults:
+    - override hydra/launcher: submitit_local
+
+# ─── Environment ───
+task: robosuite9
+obs: state
+episodic: false
+
+# ─── Source Tasks ───
+robosuite_tasks:
+  - Lift
+  - Stack
+  - PickPlace
+  - NutAssembly
+  - Door
+  - Wipe
+  - TwoArmLift
+  - TwoArmPegInHole
+  - TwoArmHandover
+
+# ─── Data ───
+data_dir: data/robosuite_pt
+episodes_per_task: 1000
+episode_length: 500
+
+# ─── Evaluation ───
+eval_episodes: 5
+eval_freq: 25000
+
+# ─── Training ───
+steps: 500_000
+batch_size: 512
+reward_coef: 0.1
+value_coef: 0.1
+consistency_coef: 20
+termination_coef: 1
+rho: 0.5
+lr: 3e-4
+enc_lr_scale: 0.3
+grad_clip_norm: 20
+tau: 0.01
+discount_denom: 5
+discount_min: 0.95
+discount_max: 0.995
+buffer_size: 5_000_000
+exp_name: pretrain-robosuite9
+
+# ─── Planning ───
+mpc: true
+iterations: 6
+num_samples: 512
+num_elites: 64
+num_pi_trajs: 24
+horizon: 3
+min_std: 0.05
+max_std: 2
+temperature: 0.5
+
+# ─── Actor ───
+log_std_min: -10
+log_std_max: 2
+entropy_coef: 1e-4
+
+# ─── Critic ───
+num_bins: 101
+vmin: -10
+vmax: +10
+
+# ─── Architecture ───
+model_size: 5
+num_enc_layers: 2
+enc_dim: 256
+mlp_dim: 512
+latent_dim: 512
+task_dim: 96
+num_q: 5
+dropout: 0.01
+simnorm_dim: 8
+
+# ─── Logging ───
+wandb_project: tdmpc2-robosuite-pretrain
+wandb_entity: ???
+wandb_silent: false
+enable_wandb: true
+save_csv: true
+
+# ─── Misc ───
+compile: true
+save_video: false
+save_agent: true
+seed: 1
+
+# ─── Derived (filled by parser) ───
+work_dir: ???
+task_title: ???
+multitask: true
+tasks: ???
+obs_shape: ???
+action_dim: ???
+episode_lengths: ???
+obs_shapes: ???
+action_dims: ???
+seed_steps: ???
+bin_size: ???
+checkpoint: null

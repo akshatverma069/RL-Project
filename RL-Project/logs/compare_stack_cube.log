@@ -1,0 +1,48 @@
+=======================================================
+  Evaluation & Graphs for ManiSkill2: stack-cube
+  Results: results/stack-cube/comparison.json
+  Plots:   results/stack-cube/plots/
+=======================================================
+[2026-12-06 21:39:58.069] [svulkan2] [error] GLFW error: X11: The DISPLAY environment variable is missing
+[2026-12-06 21:39:58.069] [svulkan2] [warning] Continue without GLFW.
+/home/rl-group7/miniforge3/envs/tdmpc2/lib/python3.11/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.max_episode_steps to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.max_episode_steps` for environment variables or `env.get_wrapper_attr('max_episode_steps')` that will search the reminding wrappers.[0m
+  logger.warn(
+
+Evaluating Pretrained+FT: checkpoints/finetune-stack-cube/final.pt
+Episode length: 100
+Discount factor: 0.95
+  Episode 10/50: R=318.5 S=0.00
+  Episode 20/50: R=335.2 S=0.00
+  Episode 30/50: R=323.2 S=0.00
+  Episode 40/50: R=305.5 S=0.00
+  Episode 50/50: R=315.3 S=0.00
+
+Evaluating From-Scratch: checkpoints/scratch-stack-cube/final.pt
+Episode length: 100
+Discount factor: 0.95
+  Episode 10/50: R=1677.2 S=0.00
+  Episode 20/50: R=1439.0 S=0.00
+  Episode 30/50: R=1634.6 S=0.00
+  Episode 40/50: R=1363.0 S=0.00
+  Episode 50/50: R=1288.8 S=0.00
+
+============================================================
+  RESULTS SUMMARY
+============================================================
+  Metric                      Pretrained+FT    From-Scratch
+  -------------------------------------------------------
+  Mean Reward                        319.51         1480.53
+  Std Reward                          26.93          532.49
+  Mean Success                        0.000           0.000
+  Std Success                         0.000           0.000
+  Mean Ep Length                      100.0           100.0
+
+  Reward diff: -1161.01
+  Success diff: +0.000
+
+  Results saved to results/stack-cube/comparison.json
+Saved learning_curves.png
+Saved sample_efficiency.png
+Saved comparison_bars.png
+
+Done! New graphs saved to results/stack-cube/plots/

@@ -1,0 +1,22 @@
+# Transfer fine-tuning on Robosuite v1.5 ToolHang (lr=0.003)
+# Usage: bash scripts/finetune_robosuite.sh ToolHang lr=0.003 steps=500000 compile=true
+defaults:
+    - override hydra/launcher: submitit_local
+
+task: ToolHang
+obs: state
+episodic: false
+
+pretrained_checkpoint: checkpoints/pretrain-robosuite9/final.pt
+freeze_encoder_steps: 0
+finetune_lr_scale: 1.0
+lr: 0.003
+enc_lr_scale: 0.3
+
+steps: 500_000
+batch_size: 256
+eval_episodes: 10
+eval_freq: 10000
+exp_name: finetune-ToolHang
+model_size: 5
+seed: 1

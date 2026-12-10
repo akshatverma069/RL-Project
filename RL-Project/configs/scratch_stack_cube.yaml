@@ -1,0 +1,16 @@
+# From-scratch baseline on ManiSkill2 StackCube-v0 (stack-cube)
+# Usage: bash scripts/train_scratch_maniskill.sh stack-cube
+defaults:
+    - override hydra/launcher: submitit_local
+
+task: stack-cube
+obs: state
+episodic: false
+
+steps: 1_000_000
+batch_size: 256
+eval_episodes: 10
+eval_freq: 10000
+exp_name: scratch-stack-cube
+model_size: 5
+seed: 1

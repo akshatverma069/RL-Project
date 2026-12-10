@@ -1,0 +1,20 @@
+# Transfer fine-tuning on Robosuite v1.5 PickPlaceCan
+# Usage: bash scripts/finetune_robosuite.sh PickPlaceCan
+defaults:
+    - override hydra/launcher: submitit_local
+
+task: PickPlaceCan
+obs: state
+episodic: false
+
+pretrained_checkpoint: checkpoints/pretrain-robosuite9/final.pt
+freeze_encoder_steps: 0
+finetune_lr_scale: 1.0
+
+steps: 500_000
+batch_size: 256
+eval_episodes: 10
+eval_freq: 10000
+exp_name: finetune-PickPlaceCan
+model_size: 5
+seed: 1

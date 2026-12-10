@@ -1,0 +1,55 @@
+{
+  "mw-door-lock": {
+    "mt70_ft_mean_success": 0.98,
+    "scratch_mean_success": 1.0,
+    "mt70_ft_mean_reward": 1769.4551937150954,
+    "scratch_mean_reward": 1711.6900232982634,
+    "success_diff": -0.020000000000000018,
+    "reward_diff": 57.76517041683201
+  },
+  "mw-door-unlock": {
+    "mt70_ft_mean_success": 1.0,
+    "scratch_mean_success": 0.98,
+    "mt70_ft_mean_reward": 1790.572317867279,
+    "scratch_mean_reward": 1732.52382666111,
+    "success_diff": 0.020000000000000018,
+    "reward_diff": 58.04849120616905
+  },
+  "mw-bin-picking": {
+    "mt70_ft_mean_success": 0.98,
+    "scratch_mean_success": 0.98,
+    "mt70_ft_mean_reward": 1508.8649291304328,
+    "scratch_mean_reward": 1516.1098061487917,
+    "success_diff": 0.0,
+    "reward_diff": -7.24487701835892
+  },
+  "mw-box-close": {
+    "mt70_ft_mean_success": 0.9,
+    "scratch_mean_success": 0.96,
+    "mt70_ft_mean_reward": 1450.7056750485674,
+    "scratch_mean_reward": 1544.086110672988,
+    "success_diff": -0.05999999999999994,
+    "reward_diff": -93.38043562442067
+  },
+  "mw-hand-insert": {
+    "mt70_ft_mean_success": 0.96,
+    "scratch_mean_success": 0.92,
+    "mt70_ft_mean_reward": 1721.9567331336625,
+    "scratch_mean_reward": 1546.5282580509631,
+    "success_diff": 0.039999999999999925,
+    "reward_diff": 175.42847508269938
+  },
+  "aggregate": {
+    "tasks": [
+      "mw-door-lock",
+      "mw-door-unlock",
+      "mw-bin-picking",
+      "mw-box-close",
+      "mw-hand-insert"
+    ],
+    "mt70_ft_avg_success": 0.9640000000000001,
+    "scratch_avg_success": 0.968,
+    "mt70_ft_avg_reward": 1648.3109697790073,
+    "scratch_avg_reward": 1610.1876049664231
+  }
+}

@@ -1,0 +1,644 @@
+=======================================================
+  Phase 2: Multi-Task Offline Pretraining (Robosuite)
+=======================================================
+============================================================
+  TD-MPC2 Multi-Task Pretraining on 9 Robosuite Tasks
+============================================================
+  Tasks: ['Lift', 'Stack', 'PickPlace', 'NutAssembly', 'Door', 'Wipe', 'TwoArmLift', 'TwoArmPegInHole', 'TwoArmHandover']
+  Steps: 500,000  |  Batch size: 512  |  Seed: 1
+
+Episode length: 500
+Discount factor: tensor([0.9900, 0.9900, 0.9900, 0.9900, 0.9900, 0.9900, 0.9900, 0.9900, 0.9900],
+       device='cuda:0')
+
+Model architecture:
+TD-MPC2 World Model
+Encoder: ModuleDict(
+  (state): Sequential(
+    (0): NormedLinear(in_features=201, out_features=256, bias=True, act=Mish)
+    (1): NormedLinear(in_features=256, out_features=512, bias=True, act=SimNorm)
+  )
+)
+Dynamics: Sequential(
+  (0): NormedLinear(in_features=622, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): NormedLinear(in_features=512, out_features=512, bias=True, act=SimNorm)
+)
+Reward: Sequential(
+  (0): NormedLinear(in_features=622, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=101, bias=True)
+)
+Policy prior: Sequential(
+  (0): NormedLinear(in_features=608, out_features=512, bias=True, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=28, bias=True)
+)
+Q-functions: Vectorized 5x Sequential(
+  (0): NormedLinear(in_features=622, out_features=512, bias=True, dropout=0.01, act=Mish)
+  (1): NormedLinear(in_features=512, out_features=512, bias=True, act=Mish)
+  (2): Linear(in_features=512, out_features=101, bias=True)
+)
+Learnable parameters: 5,436,890
+Loading Robosuite offline data from /home/rl-group7/RL-Project/data/robosuite_pt...
+  Lift: 1000 episodes, 501,000 steps
+  Stack: 1000 episodes, 501,000 steps
+  PickPlace: 1000 episodes, 501,000 steps
+  NutAssembly: 1000 episodes, 501,000 steps
+  Door: 1000 episodes, 501,000 steps
+  Wipe: 1000 episodes, 75,716 steps
+  TwoArmLift: 1000 episodes, 501,000 steps
+  TwoArmPegInHole: 1000 episodes, 501,000 steps
+  TwoArmHandover: 1000 episodes, 501,000 steps
+  Buffer: 9000 episodes, 4,083,716 transitions, 2.04 GB -> CUDA:0
+  Loaded 9000 total episodes into buffer
+--------------------------------------------
+  Task:           ROBOSUITE9
+  Steps:          500,000
+  Observations:   [105]
+  Actions:        14
+  Experiment:     pretrain-robosuite9
+--------------------------------------------
+Wandb disabled.
+
+Starting offline pretraining for 500,000 iterations...
+ pretrain         I: 0                     T: 0:00:01            
+  Step        0/500,000 | 0.0 it/s | ETA: 0.0h | Loss: 0.8528
+  Step    1,000/500,000 | 40.7 it/s | ETA: 3.4h | Loss: 0.0610
+  Step    2,000/500,000 | 42.0 it/s | ETA: 3.3h | Loss: 0.0538
+  Step    3,000/500,000 | 41.4 it/s | ETA: 3.3h | Loss: 0.0529
+  Step    4,000/500,000 | 41.8 it/s | ETA: 3.3h | Loss: 0.0516
+  Step    5,000/500,000 | 42.2 it/s | ETA: 3.3h | Loss: 0.0499
+  Step    6,000/500,000 | 42.4 it/s | ETA: 3.2h | Loss: 0.0516
+  Step    7,000/500,000 | 43.0 it/s | ETA: 3.2h | Loss: 0.0446
+  Step    8,000/500,000 | 43.2 it/s | ETA: 3.2h | Loss: 0.0494
+  Step    9,000/500,000 | 43.4 it/s | ETA: 3.1h | Loss: 0.0444
+ pretrain         I: 10,000                T: 0:03:49            
+  Step   10,000/500,000 | 43.6 it/s | ETA: 3.1h | Loss: 0.0499
+  Step   11,000/500,000 | 44.0 it/s | ETA: 3.1h | Loss: 0.0502
+  Step   12,000/500,000 | 44.4 it/s | ETA: 3.1h | Loss: 0.0487
+  Step   13,000/500,000 | 44.6 it/s | ETA: 3.0h | Loss: 0.0510
+  Step   14,000/500,000 | 44.9 it/s | ETA: 3.0h | Loss: 0.0490
+  Step   15,000/500,000 | 45.3 it/s | ETA: 3.0h | Loss: 0.0478
+  Step   16,000/500,000 | 45.4 it/s | ETA: 3.0h | Loss: 0.0512
+  Step   17,000/500,000 | 45.6 it/s | ETA: 2.9h | Loss: 0.0511
+  Step   18,000/500,000 | 45.8 it/s | ETA: 2.9h | Loss: 0.0464
+  Step   19,000/500,000 | 45.9 it/s | ETA: 2.9h | Loss: 0.0461
+ pretrain         I: 20,000                T: 0:07:14            
+  Step   20,000/500,000 | 46.0 it/s | ETA: 2.9h | Loss: 0.0470
+  Step   21,000/500,000 | 46.3 it/s | ETA: 2.9h | Loss: 0.0477
+  Step   22,000/500,000 | 46.4 it/s | ETA: 2.9h | Loss: 0.0465
+  Step   23,000/500,000 | 46.5 it/s | ETA: 2.8h | Loss: 0.0470
+  Step   24,000/500,000 | 46.7 it/s | ETA: 2.8h | Loss: 0.0475
+ pretrain         I: 25,000                T: 0:08:54            
+  Step   25,000/500,000 | 46.8 it/s | ETA: 2.8h | Loss: 0.0485
+  Step   26,000/500,000 | 46.9 it/s | ETA: 2.8h | Loss: 0.0496
+  Step   27,000/500,000 | 47.0 it/s | ETA: 2.8h | Loss: 0.0493
+  Step   28,000/500,000 | 47.0 it/s | ETA: 2.8h | Loss: 0.0494
+  Step   29,000/500,000 | 47.1 it/s | ETA: 2.8h | Loss: 0.0488
+ pretrain         I: 30,000                T: 0:10:35            
+  Step   30,000/500,000 | 47.2 it/s | ETA: 2.8h | Loss: 0.0475
+  Step   31,000/500,000 | 47.3 it/s | ETA: 2.8h | Loss: 0.0491
+  Step   32,000/500,000 | 47.4 it/s | ETA: 2.7h | Loss: 0.0491
+  Step   33,000/500,000 | 47.4 it/s | ETA: 2.7h | Loss: 0.0492
+  Step   34,000/500,000 | 47.5 it/s | ETA: 2.7h | Loss: 0.0484
+  Step   35,000/500,000 | 47.5 it/s | ETA: 2.7h | Loss: 0.0469
+  Step   36,000/500,000 | 47.5 it/s | ETA: 2.7h | Loss: 0.0471
+  Step   37,000/500,000 | 47.6 it/s | ETA: 2.7h | Loss: 0.0444
+  Step   38,000/500,000 | 47.7 it/s | ETA: 2.7h | Loss: 0.0482
+  Step   39,000/500,000 | 47.7 it/s | ETA: 2.7h | Loss: 0.0457
+ pretrain         I: 40,000                T: 0:13:57            
+  Step   40,000/500,000 | 47.8 it/s | ETA: 2.7h | Loss: 0.0456
+  Step   41,000/500,000 | 47.8 it/s | ETA: 2.7h | Loss: 0.0474
+  Step   42,000/500,000 | 47.8 it/s | ETA: 2.7h | Loss: 0.0485
+  Step   43,000/500,000 | 47.8 it/s | ETA: 2.7h | Loss: 0.0652
+  Step   44,000/500,000 | 47.8 it/s | ETA: 2.7h | Loss: 0.0546
+  Step   45,000/500,000 | 47.8 it/s | ETA: 2.6h | Loss: 0.0511
+  Step   46,000/500,000 | 47.8 it/s | ETA: 2.6h | Loss: 0.0449
+  Step   47,000/500,000 | 47.8 it/s | ETA: 2.6h | Loss: 0.0487
+  Step   48,000/500,000 | 47.9 it/s | ETA: 2.6h | Loss: 0.0495
+  Step   49,000/500,000 | 47.9 it/s | ETA: 2.6h | Loss: 0.0464
+ pretrain         I: 50,000                T: 0:17:22            
+  Step   50,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0457
+  Step   51,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0458
+  Step   52,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0446
+  Step   53,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0453
+  Step   54,000/500,000 | 48.1 it/s | ETA: 2.6h | Loss: 0.0474
+  Step   55,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0458
+  Step   56,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0472
+  Step   57,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0498
+  Step   58,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0475
+  Step   59,000/500,000 | 48.0 it/s | ETA: 2.6h | Loss: 0.0477
+ pretrain         I: 60,000                T: 0:20:50            
+  Step   60,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0453
+  Step   61,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0489
+  Step   62,000/500,000 | 47.9 it/s | ETA: 2.5h | Loss: 0.0445
+  Step   63,000/500,000 | 47.9 it/s | ETA: 2.5h | Loss: 0.0472
+  Step   64,000/500,000 | 47.9 it/s | ETA: 2.5h | Loss: 0.0483
+  Step   65,000/500,000 | 47.9 it/s | ETA: 2.5h | Loss: 0.0468
+  Step   66,000/500,000 | 47.9 it/s | ETA: 2.5h | Loss: 0.0458
+  Step   67,000/500,000 | 47.9 it/s | ETA: 2.5h | Loss: 0.0469
+  Step   68,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0481
+  Step   69,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0486
+ pretrain         I: 70,000                T: 0:24:19            
+  Step   70,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0481
+  Step   71,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0480
+  Step   72,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0448
+  Step   73,000/500,000 | 48.0 it/s | ETA: 2.5h | Loss: 0.0491
+  Step   74,000/500,000 | 48.1 it/s | ETA: 2.5h | Loss: 0.0489
+ pretrain         I: 75,000                T: 0:25:59            
+  Step   75,000/500,000 | 48.1 it/s | ETA: 2.5h | Loss: 0.0464
+  Step   76,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0502
+  Step   77,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0485
+  Step   78,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0477
+  Step   79,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0473
+ pretrain         I: 80,000                T: 0:27:41            
+  Step   80,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0450
+  Step   81,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0499
+  Step   82,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0455
+  Step   83,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0497
+  Step   84,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0440
+  Step   85,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0455
+  Step   86,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0479
+  Step   87,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0466
+  Step   88,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0450
+  Step   89,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0466
+ pretrain         I: 90,000                T: 0:31:12            
+  Step   90,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0464
+  Step   91,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0463
+  Step   92,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0475
+  Step   93,000/500,000 | 48.1 it/s | ETA: 2.4h | Loss: 0.0450
+  Step   94,000/500,000 | 48.1 it/s | ETA: 2.3h | Loss: 0.0447
+  Step   95,000/500,000 | 48.1 it/s | ETA: 2.3h | Loss: 0.0500
+  Step   96,000/500,000 | 48.1 it/s | ETA: 2.3h | Loss: 0.0491
+  Step   97,000/500,000 | 48.1 it/s | ETA: 2.3h | Loss: 0.0460
+  Step   98,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0472
+  Step   99,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0493
+ pretrain         I: 100,000               T: 0:34:35            
+  Step  100,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0482
+  Step  101,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0476
+  Step  102,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0470
+  Step  103,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0485
+  Step  104,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0464
+  Step  105,000/500,000 | 48.2 it/s | ETA: 2.3h | Loss: 0.0471
+  Step  106,000/500,000 | 48.3 it/s | ETA: 2.3h | Loss: 0.0461
+  Step  107,000/500,000 | 48.3 it/s | ETA: 2.3h | Loss: 0.0452
+  Step  108,000/500,000 | 48.3 it/s | ETA: 2.3h | Loss: 0.0476
+  Step  109,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0461
+ pretrain         I: 110,000               T: 0:37:55            
+  Step  110,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0470
+  Step  111,000/500,000 | 48.4 it/s | ETA: 2.2h | Loss: 0.0457
+  Step  112,000/500,000 | 48.4 it/s | ETA: 2.2h | Loss: 0.0444
+  Step  113,000/500,000 | 48.4 it/s | ETA: 2.2h | Loss: 0.0455
+  Step  114,000/500,000 | 48.4 it/s | ETA: 2.2h | Loss: 0.0467
+  Step  115,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0454
+  Step  116,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0474
+  Step  117,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0461
+  Step  118,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0463
+  Step  119,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0476
+ pretrain         I: 120,000               T: 0:41:24            
+  Step  120,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0475
+  Step  121,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0484
+  Step  122,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0463
+  Step  123,000/500,000 | 48.3 it/s | ETA: 2.2h | Loss: 0.0504
+  Step  124,000/500,000 | 48.2 it/s | ETA: 2.2h | Loss: 0.0487
+ pretrain         I: 125,000               T: 0:43:11            
+  Step  125,000/500,000 | 48.2 it/s | ETA: 2.2h | Loss: 0.0477
+  Step  126,000/500,000 | 48.2 it/s | ETA: 2.2h | Loss: 0.0481
+  Step  127,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0483
+  Step  128,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0491
+  Step  129,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0457
+ pretrain         I: 130,000               T: 0:44:56            
+  Step  130,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0462
+  Step  131,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0460
+  Step  132,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0452
+  Step  133,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0459
+  Step  134,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0446
+  Step  135,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0453
+  Step  136,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0471
+  Step  137,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0449
+  Step  138,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0500
+  Step  139,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0478
+ pretrain         I: 140,000               T: 0:48:27            
+  Step  140,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0487
+  Step  141,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0480
+  Step  142,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0475
+  Step  143,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0489
+  Step  144,000/500,000 | 48.2 it/s | ETA: 2.1h | Loss: 0.0474
+  Step  145,000/500,000 | 48.2 it/s | ETA: 2.0h | Loss: 0.0480
+  Step  146,000/500,000 | 48.2 it/s | ETA: 2.0h | Loss: 0.0489
+  Step  147,000/500,000 | 48.2 it/s | ETA: 2.0h | Loss: 0.0447
+  Step  148,000/500,000 | 48.2 it/s | ETA: 2.0h | Loss: 0.0487
+  Step  149,000/500,000 | 48.2 it/s | ETA: 2.0h | Loss: 0.0425
+ pretrain         I: 150,000               T: 0:51:48            
+  Step  150,000/500,000 | 48.2 it/s | ETA: 2.0h | Loss: 0.0481
+  Step  151,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0462
+  Step  152,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0442
+  Step  153,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0458
+  Step  154,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0461
+  Step  155,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0451
+  Step  156,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0486
+  Step  157,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0454
+  Step  158,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0450
+  Step  159,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0465
+ pretrain         I: 160,000               T: 0:55:11            
+  Step  160,000/500,000 | 48.3 it/s | ETA: 2.0h | Loss: 0.0470
+  Step  161,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0451
+  Step  162,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0477
+  Step  163,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0472
+  Step  164,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0460
+  Step  165,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0454
+  Step  166,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0470
+  Step  167,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0462
+  Step  168,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0469
+  Step  169,000/500,000 | 48.3 it/s | ETA: 1.9h | Loss: 0.0488
+ pretrain         I: 170,000               T: 0:58:35            
+  Step  170,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0487
+  Step  171,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0477
+  Step  172,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0493
+  Step  173,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0474
+  Step  174,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0455
+ pretrain         I: 175,000               T: 1:00:17            
+  Step  175,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0481
+  Step  176,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0445
+  Step  177,000/500,000 | 48.4 it/s | ETA: 1.9h | Loss: 0.0466
+  Step  178,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0453
+  Step  179,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0454
+ pretrain         I: 180,000               T: 1:01:58            
+  Step  180,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0460
+  Step  181,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0465
+  Step  182,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0467
+  Step  183,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0469
+  Step  184,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0461
+  Step  185,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0474
+  Step  186,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0465
+  Step  187,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0454
+  Step  188,000/500,000 | 48.4 it/s | ETA: 1.8h | Loss: 0.0450
+  Step  189,000/500,000 | 48.5 it/s | ETA: 1.8h | Loss: 0.0446
+ pretrain         I: 190,000               T: 1:05:19            
+  Step  190,000/500,000 | 48.5 it/s | ETA: 1.8h | Loss: 0.0492
+  Step  191,000/500,000 | 48.5 it/s | ETA: 1.8h | Loss: 0.0464
+  Step  192,000/500,000 | 48.5 it/s | ETA: 1.8h | Loss: 0.0467
+  Step  193,000/500,000 | 48.5 it/s | ETA: 1.8h | Loss: 0.0458
+  Step  194,000/500,000 | 48.5 it/s | ETA: 1.8h | Loss: 0.0459
+  Step  195,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0472
+  Step  196,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0440
+  Step  197,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0466
+  Step  198,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0488
+  Step  199,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0460
+ pretrain         I: 200,000               T: 1:08:43            
+  Step  200,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0466
+  Step  201,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0466
+  Step  202,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0464
+  Step  203,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0463
+  Step  204,000/500,000 | 48.5 it/s | ETA: 1.7h | Loss: 0.0470
+  Step  205,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0456
+  Step  206,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0467
+  Step  207,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0463
+  Step  208,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0452
+  Step  209,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0475
+ pretrain         I: 210,000               T: 1:12:16            
+  Step  210,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0468
+  Step  211,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0477
+  Step  212,000/500,000 | 48.4 it/s | ETA: 1.7h | Loss: 0.0484
+  Step  213,000/500,000 | 48.4 it/s | ETA: 1.6h | Loss: 0.0461
+  Step  214,000/500,000 | 48.4 it/s | ETA: 1.6h | Loss: 0.0487
+  Step  215,000/500,000 | 48.4 it/s | ETA: 1.6h | Loss: 0.0478
+  Step  216,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0447
+  Step  217,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0474
+  Step  218,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0467
+  Step  219,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0444
+ pretrain         I: 220,000               T: 1:15:38            
+  Step  220,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0470
+  Step  221,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0488
+  Step  222,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0455
+  Step  223,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0484
+  Step  224,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0466
+ pretrain         I: 225,000               T: 1:17:20            
+  Step  225,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0446
+  Step  226,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0484
+  Step  227,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0503
+  Step  228,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0454
+  Step  229,000/500,000 | 48.5 it/s | ETA: 1.6h | Loss: 0.0480
+ pretrain         I: 230,000               T: 1:19:01            
+  Step  230,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0446
+  Step  231,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0497
+  Step  232,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0433
+  Step  233,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0483
+  Step  234,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0473
+  Step  235,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0470
+  Step  236,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0467
+  Step  237,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0460
+  Step  238,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0450
+  Step  239,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0449
+ pretrain         I: 240,000               T: 1:22:28            
+  Step  240,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0451
+  Step  241,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0475
+  Step  242,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0457
+  Step  243,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0468
+  Step  244,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0483
+  Step  245,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0483
+  Step  246,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0442
+  Step  247,000/500,000 | 48.5 it/s | ETA: 1.5h | Loss: 0.0465
+  Step  248,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0452
+  Step  249,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0438
+ pretrain         I: 250,000               T: 1:25:58            
+  Step  250,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0454
+  Step  251,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0458
+  Step  252,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0452
+  Step  253,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0476
+  Step  254,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0476
+  Step  255,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0453
+  Step  256,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0458
+  Step  257,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0434
+  Step  258,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0459
+  Step  259,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0429
+ pretrain         I: 260,000               T: 1:29:24            
+  Step  260,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0453
+  Step  261,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0462
+  Step  262,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0454
+  Step  263,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0467
+  Step  264,000/500,000 | 48.5 it/s | ETA: 1.4h | Loss: 0.0453
+  Step  265,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0438
+  Step  266,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0445
+  Step  267,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0447
+  Step  268,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0445
+  Step  269,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0442
+ pretrain         I: 270,000               T: 1:32:47            
+  Step  270,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0442
+  Step  271,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0445
+  Step  272,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0460
+  Step  273,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0456
+  Step  274,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0466
+ pretrain         I: 275,000               T: 1:34:27            
+  Step  275,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0462
+  Step  276,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0464
+  Step  277,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0468
+  Step  278,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0447
+  Step  279,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0455
+ pretrain         I: 280,000               T: 1:36:07            
+  Step  280,000/500,000 | 48.5 it/s | ETA: 1.3h | Loss: 0.0454
+  Step  281,000/500,000 | 48.6 it/s | ETA: 1.3h | Loss: 0.0445
+  Step  282,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0480
+  Step  283,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0435
+  Step  284,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0464
+  Step  285,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0469
+  Step  286,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0448
+  Step  287,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0453
+  Step  288,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0451
+  Step  289,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0451
+ pretrain         I: 290,000               T: 1:39:27            
+  Step  290,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0426
+  Step  291,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0438
+  Step  292,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0437
+  Step  293,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0435
+  Step  294,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0435
+  Step  295,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0435
+  Step  296,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0466
+  Step  297,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0463
+  Step  298,000/500,000 | 48.6 it/s | ETA: 1.2h | Loss: 0.0426
+  Step  299,000/500,000 | 48.6 it/s | ETA: 1.1h | Loss: 0.0439
+ pretrain         I: 300,000               T: 1:42:49            
+  Step  300,000/500,000 | 48.6 it/s | ETA: 1.1h | Loss: 0.0442
+  Step  301,000/500,000 | 48.6 it/s | ETA: 1.1h | Loss: 0.0459
+  Step  302,000/500,000 | 48.6 it/s | ETA: 1.1h | Loss: 0.0451
+  Step  303,000/500,000 | 48.6 it/s | ETA: 1.1h | Loss: 0.0433
+  Step  304,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0459
+  Step  305,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0421
+  Step  306,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0431
+  Step  307,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0432
+  Step  308,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0462
+  Step  309,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0457
+ pretrain         I: 310,000               T: 1:46:04            
+  Step  310,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0479
+  Step  311,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0457
+  Step  312,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0457
+  Step  313,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0441
+  Step  314,000/500,000 | 48.7 it/s | ETA: 1.1h | Loss: 0.0464
+  Step  315,000/500,000 | 48.8 it/s | ETA: 1.1h | Loss: 0.0459
+  Step  316,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0462
+  Step  317,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0445
+  Step  318,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0455
+  Step  319,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0447
+ pretrain         I: 320,000               T: 1:49:17            
+  Step  320,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0450
+  Step  321,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0451
+  Step  322,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0444
+  Step  323,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0434
+  Step  324,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0433
+ pretrain         I: 325,000               T: 1:50:53            
+  Step  325,000/500,000 | 48.8 it/s | ETA: 1.0h | Loss: 0.0447
+  Step  326,000/500,000 | 48.9 it/s | ETA: 1.0h | Loss: 0.0427
+  Step  327,000/500,000 | 48.9 it/s | ETA: 1.0h | Loss: 0.0437
+  Step  328,000/500,000 | 48.9 it/s | ETA: 1.0h | Loss: 0.0451
+  Step  329,000/500,000 | 48.9 it/s | ETA: 1.0h | Loss: 0.0442
+ pretrain         I: 330,000               T: 1:52:30            
+  Step  330,000/500,000 | 48.9 it/s | ETA: 1.0h | Loss: 0.0455
+  Step  331,000/500,000 | 48.9 it/s | ETA: 1.0h | Loss: 0.0431
+  Step  332,000/500,000 | 48.9 it/s | ETA: 1.0h | Loss: 0.0437
+  Step  333,000/500,000 | 48.9 it/s | ETA: 0.9h | Loss: 0.0422
+  Step  334,000/500,000 | 48.9 it/s | ETA: 0.9h | Loss: 0.0449
+  Step  335,000/500,000 | 48.9 it/s | ETA: 0.9h | Loss: 0.0448
+  Step  336,000/500,000 | 48.9 it/s | ETA: 0.9h | Loss: 0.0448
+  Step  337,000/500,000 | 48.9 it/s | ETA: 0.9h | Loss: 0.0465
+  Step  338,000/500,000 | 48.9 it/s | ETA: 0.9h | Loss: 0.0443
+  Step  339,000/500,000 | 48.9 it/s | ETA: 0.9h | Loss: 0.0448
+ pretrain         I: 340,000               T: 1:55:45            
+  Step  340,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0448
+  Step  341,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0433
+  Step  342,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0444
+  Step  343,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0438
+  Step  344,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0467
+  Step  345,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0428
+  Step  346,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0478
+  Step  347,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0413
+  Step  348,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0457
+  Step  349,000/500,000 | 49.0 it/s | ETA: 0.9h | Loss: 0.0452
+ pretrain         I: 350,000               T: 1:58:57            
+  Step  350,000/500,000 | 49.0 it/s | ETA: 0.8h | Loss: 0.0456
+  Step  351,000/500,000 | 49.0 it/s | ETA: 0.8h | Loss: 0.0429
+  Step  352,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0466
+  Step  353,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0453
+  Step  354,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0456
+  Step  355,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0459
+  Step  356,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0484
+  Step  357,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0442
+  Step  358,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0454
+  Step  359,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0427
+ pretrain         I: 360,000               T: 2:02:15            
+  Step  360,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0492
+  Step  361,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0492
+  Step  362,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0460
+  Step  363,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0448
+  Step  364,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0456
+  Step  365,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0458
+  Step  366,000/500,000 | 49.1 it/s | ETA: 0.8h | Loss: 0.0441
+  Step  367,000/500,000 | 49.0 it/s | ETA: 0.8h | Loss: 0.0424
+  Step  368,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0459
+  Step  369,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0433
+ pretrain         I: 370,000               T: 2:05:43            
+  Step  370,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0440
+  Step  371,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0463
+  Step  372,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0472
+  Step  373,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0466
+  Step  374,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0458
+ pretrain         I: 375,000               T: 2:07:26            
+  Step  375,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0418
+  Step  376,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0442
+  Step  377,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0450
+  Step  378,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0461
+  Step  379,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0456
+ pretrain         I: 380,000               T: 2:09:11            
+  Step  380,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0447
+  Step  381,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0453
+  Step  382,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0465
+  Step  383,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0456
+  Step  384,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0447
+  Step  385,000/500,000 | 49.0 it/s | ETA: 0.7h | Loss: 0.0435
+  Step  386,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0449
+  Step  387,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0443
+  Step  388,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0459
+  Step  389,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0436
+ pretrain         I: 390,000               T: 2:12:33            
+  Step  390,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0451
+  Step  391,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0477
+  Step  392,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0450
+  Step  393,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0446
+  Step  394,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0473
+  Step  395,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0452
+  Step  396,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0452
+  Step  397,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0441
+  Step  398,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0459
+  Step  399,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0442
+ pretrain         I: 400,000               T: 2:15:55            
+  Step  400,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0474
+  Step  401,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0448
+  Step  402,000/500,000 | 49.0 it/s | ETA: 0.6h | Loss: 0.0456
+  Step  403,000/500,000 | 49.0 it/s | ETA: 0.5h | Loss: 0.0455
+  Step  404,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0437
+  Step  405,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0452
+  Step  406,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0448
+  Step  407,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0433
+  Step  408,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0440
+  Step  409,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0448
+ pretrain         I: 410,000               T: 2:19:16            
+  Step  410,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0473
+  Step  411,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0446
+  Step  412,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0445
+  Step  413,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0485
+  Step  414,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0469
+  Step  415,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0481
+  Step  416,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0462
+  Step  417,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0476
+  Step  418,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0462
+  Step  419,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0451
+ pretrain         I: 420,000               T: 2:22:37            
+  Step  420,000/500,000 | 49.1 it/s | ETA: 0.5h | Loss: 0.0440
+  Step  421,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0464
+  Step  422,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0457
+  Step  423,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0429
+  Step  424,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0442
+ pretrain         I: 425,000               T: 2:24:16            
+  Step  425,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0450
+  Step  426,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0458
+  Step  427,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0439
+  Step  428,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0431
+  Step  429,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0440
+ pretrain         I: 430,000               T: 2:25:56            
+  Step  430,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0444
+  Step  431,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0448
+  Step  432,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0446
+  Step  433,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0436
+  Step  434,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0455
+  Step  435,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0452
+  Step  436,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0434
+  Step  437,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0444
+  Step  438,000/500,000 | 49.1 it/s | ETA: 0.4h | Loss: 0.0440
+  Step  439,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0428
+ pretrain         I: 440,000               T: 2:29:15            
+  Step  440,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0460
+  Step  441,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0467
+  Step  442,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0455
+  Step  443,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0449
+  Step  444,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0436
+  Step  445,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0463
+  Step  446,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0448
+  Step  447,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0445
+  Step  448,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0436
+  Step  449,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0426
+ pretrain         I: 450,000               T: 2:32:37            
+  Step  450,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0455
+  Step  451,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0448
+  Step  452,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0442
+  Step  453,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0474
+  Step  454,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0466
+  Step  455,000/500,000 | 49.1 it/s | ETA: 0.3h | Loss: 0.0442
+  Step  456,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0442
+  Step  457,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0441
+  Step  458,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0444
+  Step  459,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0461
+ pretrain         I: 460,000               T: 2:35:56            
+  Step  460,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0429
+  Step  461,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0442
+  Step  462,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0460
+  Step  463,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0437
+  Step  464,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0445
+  Step  465,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0447
+  Step  466,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0443
+  Step  467,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0457
+  Step  468,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0462
+  Step  469,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0430
+ pretrain         I: 470,000               T: 2:39:17            
+  Step  470,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0446
+  Step  471,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0443
+  Step  472,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0455
+  Step  473,000/500,000 | 49.2 it/s | ETA: 0.2h | Loss: 0.0452
+  Step  474,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0467
+ pretrain         I: 475,000               T: 2:40:57            
+  Step  475,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0450
+  Step  476,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0429
+  Step  477,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0449
+  Step  478,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0462
+  Step  479,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0452
+ pretrain         I: 480,000               T: 2:42:37            
+  Step  480,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0449
+  Step  481,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0436
+  Step  482,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0439
+  Step  483,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0428
+  Step  484,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0434
+  Step  485,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0440
+  Step  486,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0440
+  Step  487,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0430
+  Step  488,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0430
+  Step  489,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0443
+ pretrain         I: 490,000               T: 2:45:59            
+  Step  490,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0454
+  Step  491,000/500,000 | 49.2 it/s | ETA: 0.1h | Loss: 0.0452
+  Step  492,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0451
+  Step  493,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0451
+  Step  494,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0460
+  Step  495,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0440
+  Step  496,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0446
+  Step  497,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0462
+  Step  498,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0438
+  Step  499,000/500,000 | 49.2 it/s | ETA: 0.0h | Loss: 0.0460
+
+Final checkpoint saved to /home/rl-group7/RL-Project/checkpoints/pretrain-robosuite9/final.pt
+
+Pretraining completed successfully!
+
+Pretraining complete!
+Checkpoint: checkpoints/pretrain-robosuite9/final.pt
+Next step: bash scripts/finetune.sh
+=======================================================
+  Phase 3: Transfer Fine-Tuning on Door Lock
+=======================================================
+Traceback (most recent call last):
+  File "/home/rl-group7/RL-Project/src/finetune_runner.py", line 272, in <module>
+    main()
+  File "/home/rl-group7/RL-Project/src/finetune_runner.py", line 133, in main
+    env = make_env(cfg_for_env)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rl-group7/RL-Project/tdmpc2-upstream/tdmpc2/envs/__init__.py", line 74, in make_env
+    raise ValueError(f'Failed to make environment "{cfg.task}": please verify that dependencies are installed and that the task exists.')
+ValueError: Failed to make environment "mw-door-lock": please verify that dependencies are installed and that the task exists.

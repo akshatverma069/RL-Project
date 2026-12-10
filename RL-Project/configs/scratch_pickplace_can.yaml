@@ -1,0 +1,16 @@
+# From-scratch baseline on Robosuite v1.5 PickPlaceCan
+# Usage: bash scripts/train_scratch_robosuite.sh PickPlaceCan
+defaults:
+    - override hydra/launcher: submitit_local
+
+task: PickPlaceCan
+obs: state
+episodic: false
+
+steps: 500_000
+batch_size: 256
+eval_episodes: 10
+eval_freq: 10000
+exp_name: scratch-PickPlaceCan
+model_size: 5
+seed: 1

@@ -1,0 +1,20 @@
+# Transfer fine-tuning on ManiSkill2 StackCube-v0 (stack-cube)
+# Usage: bash scripts/finetune_maniskill.sh stack-cube
+defaults:
+    - override hydra/launcher: submitit_local
+
+task: stack-cube
+obs: state
+episodic: false
+
+pretrained_checkpoint: checkpoints/pretrain-robosuite9/final.pt
+freeze_encoder_steps: 50000
+finetune_lr_scale: 0.1
+
+steps: 1_000_000
+batch_size: 256
+eval_episodes: 10
+eval_freq: 10000
+exp_name: finetune-stack-cube
+model_size: 5
+seed: 1
